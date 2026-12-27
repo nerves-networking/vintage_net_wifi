@@ -52,6 +52,41 @@ end
 > If you are using access point mode, check that `CONFIG_UDHCPD` is enabled
 > in Busybox and `BR2_PACKAGE_WPA_SUPPLICANT_HOTSPOT` is enabled in Buildroot.
 
+### Igniter
+
+If your project uses [Igniter](https://hex.pm/packages/igniter), you can add
+`:vintage_net_wifi` and its configuration by running:
+
+```sh
+mix igniter.install vintage_net_wifi
+```
+
+This adds `{"wlan0", %{type: VintageNetWiFi}}` to the network interfaces and the
+WiFi regulatory domain to the `:vintage_net` configuration in
+`config/target.exs`:
+
+```elixir
+config :vintage_net,
+  regulatory_domain: "00",
+  config: [
+    {"wlan0", %{type: VintageNetWiFi}}
+  ]
+```
+
+That's the same as what new Nerves projects start with. Configuration that's
+already there is kept.
+
+Options:
+
+* `--wifi-ifname` - the name of the WiFi network interface. Defaults to `wlan0`.
+* `--regulatory-domain` - the 2-letter country code for where the device is
+  used. E.g., `US`. When specified, it replaces a regulatory domain that's
+  already configured. If the project doesn't have one, `"00"` (world) is
+  written.
+
+The installer doesn't write SSIDs or passphrases to your project. Configure
+networks at runtime as described below.
+
 ## Usage
 
 The easiest way to configure WiFi is to using
